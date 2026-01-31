@@ -1,0 +1,242 @@
+
+:root {
+    /* Background Colors */
+    --bg-body: #1a1a2e;
+    --bg-calculator: #2d3047;
+    --bg-display: #3d4466;
+    
+    /* Button Colors */
+    --btn-number: #4a5074;
+    --btn-number-hover: #5a6084;
+    --btn-operator: #f5a623;
+    --btn-operator-hover: #e69617;
+    --btn-clear: #e8dcc4;
+    --btn-clear-hover: #d9ccb4;
+    --btn-equals-bg: #4a5074;
+    
+    /* Text Colors */
+    --text-white: #ffffff;
+    --text-dark: #2d3047;
+    
+    /* Sizing */
+    --btn-size: 56px;
+    --gap: 12px;
+    --border-radius: 50%;
+    --border-radius-display: 16px;
+}
+
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg-body);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+/* ---------- Calculator Container ---------- */
+.calculator {
+    background: var(--bg-calculator);
+    border-radius: 20px;
+    padding: 24px;
+    width: 390px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+}
+
+/* ---------- Display Area ---------- */
+.display {
+    background: var(--bg-display);
+    border-radius: var(--border-radius-display);
+    padding: 20px;
+    margin-bottom: 24px;
+    min-height: 80px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-end;
+    overflow: hidden;
+}
+
+.expression {
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 14px;
+    min-height: 20px;
+    word-break: break-all;
+    text-align: right;
+    width: 100%;
+}
+
+.result {
+    color: var(--text-white);
+    font-size: 32px;
+    font-weight: 400;
+    word-break: break-all;
+    text-align: right;
+    width: 100%;
+    margin-top: 4px;
+}
+
+/* ---------- Button Grid - 5 columns ---------- */
+.buttons {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: var(--gap);
+}
+
+/* ---------- Button Base Styles ---------- */
+.btn {
+    width: var(--btn-size);
+    height: var(--btn-size);
+    border: none;
+    border-radius: var(--border-radius);
+    font-size: 20px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    outline: none;
+    user-select: none;
+}
+
+.btn:active {
+    transform: scale(0.92);
+}
+
+/* ---------- Number Buttons ---------- */
+.btn-number {
+    background: var(--btn-number);
+    color: var(--text-white);
+}
+
+.btn-number:hover {
+    background: var(--btn-number-hover);
+}
+
+/* ---------- Operator Buttons ---------- */
+.btn-operator {
+    background: var(--btn-operator);
+    color: var(--text-white);
+}
+
+.btn-operator:hover {
+    background: var(--btn-operator-hover);
+}
+
+/* ---------- Clear Button ---------- */
+.btn-clear {
+    background: var(--btn-clear);
+    color: var(--text-dark);
+}
+
+.btn-clear:hover {
+    background: var(--btn-clear-hover);
+}
+
+/* ---------- Equals Button - Pill Shape ---------- */
+.btn-equals {
+    background: var(--btn-equals-bg);
+    color: var(--text-white);
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-equals::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 40px;
+    height: 24px;
+    background: var(--btn-operator);
+    border-radius: 12px;
+}
+
+.btn-equals::after {
+    content: '=';
+    position: relative;
+    z-index: 1;
+    color: var(--text-white);
+    font-size: 16px;
+    font-weight: 600;
+}
+
+/* Hide the original text */
+.btn-equals {
+    font-size: 0;
+}
+
+.btn-equals:hover::before {
+    background: var(--btn-operator-hover);
+}
+
+/* ---------- Error State ---------- */
+.result.error {
+    color: #e74c3c;
+    font-size: 18px;
+}
+
+/* ---------- Responsive Design ---------- */
+@media (max-width: 400px) {
+    .calculator {
+        width: 100%;
+        max-width: 340px;
+        padding: 16px;
+    }
+
+    :root {
+        --btn-size: 50px;
+        --gap: 10px;
+    }
+
+    .result {
+        font-size: 28px;
+    }
+
+    .btn {
+        font-size: 18px;
+    }
+}
+
+@media (max-width: 350px) {
+    :root {
+        --btn-size: 44px;
+        --gap: 8px;
+    }
+
+    .calculator {
+        padding: 12px;
+    }
+
+    .display {
+        padding: 16px;
+        margin-bottom: 16px;
+    }
+
+    .result {
+        font-size: 24px;
+    }
+
+    .btn {
+        font-size: 16px;
+    }
+
+    .btn-equals::before {
+        width: 32px;
+        height: 20px;
+    }
+
+    .btn-equals::after {
+        font-size: 14px;
+    }
+}
